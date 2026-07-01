@@ -4,6 +4,16 @@ namespace NateJacobs\MurstenStock\Responses;
 
 class Item
 {
+	public $itemNumbers;
+	public $category;
+	public $name;
+	public $type;
+	public $image;
+	public $yearReleased;
+	public $dimensions;
+	public $description;
+	public $isObsolete;
+
 	public function __construct($item, $categories)
 	{
 		$this->itemNumbers = $this->setNumbers($item);

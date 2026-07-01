@@ -10,7 +10,9 @@ use GuzzleHttp\Exception\ServerException;
  */
 class ResponseException extends \Exception
 {
-	public function __construct($e)
+	protected $errorDetails;
+
+	public function __construct(\Throwable $e)
 	{
 		$message = $e->getMessage();
         if ($e instanceof ClientException) {
@@ -24,7 +26,7 @@ class ResponseException extends \Exception
 			$response           = $e->getResponse();
 			$responseBody       = $response->getBody()->getContents();
             $this->errorDetails = $responseBody;
-		} elseif (! $e->hasResponse()) {
+		} elseif ($e instanceof RequestException && ! $e->hasResponse()) {
             $request = $e->getRequest();
             $message .= ' [url] ' . $request->getUri();
             $message .= ' [http method] ' . $request->getMethod();

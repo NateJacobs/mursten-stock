@@ -14,6 +14,10 @@ class Request
 {
     protected $base_url = 'https://api.bricklink.com/api/store/v1/';
 
+    protected array $auth;
+
+    protected Client $client;
+
     public function __construct(MurstenStock $mursten_stock)
     {
 		$this->auth = $mursten_stock->auth;

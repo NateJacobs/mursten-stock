@@ -4,6 +4,13 @@ namespace NateJacobs\MurstenStock\Responses;
 
 class Price
 {
+	public $aggregatePrices;
+	public $currencyCode;
+	public $condition;
+	public $unitQuantity;
+	public $totalQuantity;
+	public $priceDetail;
+
 	public function __construct($price)
 	{
 		$this->aggregatePrices = $this->setPrices($price);

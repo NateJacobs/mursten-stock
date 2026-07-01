@@ -6,15 +6,13 @@ use Psr\Http\Message\ResponseInterface;
 
 class BricklinkException extends \RuntimeException
 {
+	protected ResponseInterface $response;
+
 	public function __construct($message, ResponseInterface $response)
 	{
-		$code = $response && !($response instanceof PromiseInterface)
-            ? $response->getStatusCode()
-            : 0;
-
 		$this->response = $response;
 
-		parent::__construct($message, $code, null);
+		parent::__construct($message, $response->getStatusCode(), null);
 	}
 
 	public function getResponse()

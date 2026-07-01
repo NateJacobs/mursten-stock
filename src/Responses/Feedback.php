@@ -6,6 +6,14 @@ use Carbon\Carbon;
 
 class Feedback
 {
+	public $feedbackID;
+	public $orderID;
+	public $rating;
+	public $fromUser;
+	public $toUser;
+	public $ratingDate;
+	public $text;
+
 	public function __construct($feedback)
 	{
 		$this->feedbackID = $this->setFeedbackID($feedback);

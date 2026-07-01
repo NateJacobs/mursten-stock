@@ -6,6 +6,8 @@ use NateJacobs\MurstenStock\Exceptions\AuthException;
 
 class Client
 {
+	public array $auth = [];
+
 	public function setAuth($auth_params = null)
 	{
 		$keys = [
